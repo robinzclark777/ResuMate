@@ -1,0 +1,12 @@
+:root { --bg:#0f0f12; --card:#17181c; --text:#e6e6e6; --muted:#9aa0a6; --accent:#93c5fd; }
+*{ box-sizing:border-box; }
+html,body{ margin:0; background:var(--bg); color:var(--text); font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu; }
+header,main,footer{ max-width:960px; margin:auto; padding:24px; }
+h1{ margin:0 0 8px } p{ color:var(--muted); margin:0 0 16px }
+.card{ background:var(--card); border:1px solid #2a2d33; padding:16px; border-radius:12px; margin:12px 0; }
+.stack{ display:grid; gap:12px; }
+.question strong{ color:var(--accent); }
+.primary, button{ padding:10px 14px; border:0; border-radius:8px; background:var(--accent); color:#0c1117; font-weight:700; cursor:pointer; }
+input[type="file"], input[type="text"], textarea{ width:100%; padding:10px; border-radius:8px; border:1px solid #2a2d33; background:#111217; color:var(--text); }
+pre.resume{ white-space:pre-wrap; }
+.error{ border-color:#7f1d1d; }

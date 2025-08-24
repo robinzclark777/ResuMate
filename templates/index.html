@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Resume Improver</title>
+  <link rel="stylesheet" href="/static/styles.css"/>
+  <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+</head>
+<body>
+  <header>
+    <h1>Resume Improver</h1>
+    <p>Upload your resume, answer a few targeted questions, and generate a sharper, quantified version.</p>
+  </header>
+
+  <main>
+    <form hx-post="/upload" hx-target="#flow" hx-swap="afterbegin" enctype="multipart/form-data" class="card">
+      <label for="resume">Resume file (PDF/DOCX/TXT)</label>
+      <input id="resume" type="file" name="resume" required />
+      <label for="target_role">Target role (optional)</label>
+      <input id="target_role" name="target_role" type="text" placeholder="e.g., Senior Data Engineer"/>
+      <button type="submit">Start Interview</button>
+    </form>
+
+    <section id="flow" class="stack" aria-live="polite"></section>
+
+    <form id="answerForm" hx-post="/answer" hx-target="#flow" hx-swap="afterbegin" class="card">
+      <label for="answer">Your answer</label>
+      <textarea id="answer" name="answer" rows="4" placeholder="Reply here to the latest question…"></textarea>
+      <input type="hidden" id="last_q" name="last_q" />
+      <button type="submit">Submit Answer</button>
+    </form>
+
+    <button class="primary" hx-post="/generate" hx-target="#flow" hx-swap="afterbegin">Generate Improved Resume</button>
+  </main>
+
+  <footer>
+    <small>No data is stored long-term; session is temporary. Don’t paste secrets.</small>
+  </footer>
+
+  <script>
+    document.getElementById('answerForm').addEventListener('htmx:configRequest', function(evt) {
+      const qEl = document.querySelector('#flow .question');
+      const lastQ = qEl ? qEl.textContent.replace('Question:', '').trim() : '';
+      document.getElementById('last_q').value = lastQ;
+    });
+  </script>
+</body>
+</html>
